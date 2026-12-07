@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del Profesor | Colegio Boliviano del Sur</title>
+    <link rel="stylesheet" href="css/docente.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>COLEGIO</h2>
+            <span>BOLIVIANO DEL SUR</span>
+        </div>
+
+        <div class="perfil">
+            <div class="avatar" id="avatarProfesor">P</div>
+            <h3 id="nombreProfesor">Profesor</h3>
+            <p id="materiaSidebar">Personal docente</p>
+        </div>
+
+        <nav>
+            <a href="#inicio" class="activo">Inicio</a>
+            <a href="#agenda">Mi agenda semanal</a>
+            <a href="#registro">Registrar asistencia</a>
+        </nav>
+
+        <button id="cerrarSesion" class="btn-salir">
+            Cerrar sesión
+        </button>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido">
+
+        <!-- INICIO -->
+        <section id="inicio" class="inicio-docente">
+
+            <header class="encabezado">
+                <div>
+                    <p class="subtitulo">PANEL DOCENTE</p>
+
+                    <h1>
+                        Bienvenido,
+                        <span id="bienvenidaProfesor">Profesor</span>
+                    </h1>
+
+                    <p id="fechaActual"></p>
+                </div>
+
+                <div class="etiqueta" id="etiquetaMateria">
+                    PROFESOR
+                </div>
+            </header>
+
+            <!-- ÁREA ACADÉMICA -->
+            <section class="area-docente">
+
+                <div class="area-icono" id="iconoMateria">📘</div>
+
+                <div>
+                    <p class="area-etiqueta">MI ÁREA ACADÉMICA</p>
+
+                    <h2 id="nombreMateria">
+                        Cargando materia...
+                    </h2>
+
+                    <p id="descripcionMateria">
+                        Información de tu asignatura.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- RESUMEN -->
+            <section class="resumen">
+
+                <h2>Mi actividad</h2>
+
+                <div class="tarjetas">
+
+                    <article class="tarjeta">
+                        <p>Estudiantes registrados</p>
+                        <h2 id="totalEstudiantes">--</h2>
+                    </article>
+
+                    <article class="tarjeta">
+                        <p>Horarios asignados</p>
+                        <h2 id="totalHorarios">--</h2>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- INFORMACIÓN INSTITUCIONAL -->
+            <section class="informacion">
+
+                <h2>Información institucional</h2>
+
+                <p>
+                    <strong>Institución:</strong>
+                    Colegio Boliviano del Sur
+                </p>
+
+                <p>
+                    <strong>Panel:</strong>
+                    Gestión académica docente
+                </p>
+
+                <p>
+                    <strong>Funciones:</strong>
+                    Consulta de horarios y registro de asistencia estudiantil
+                </p>
+
+            </section>
+
+        </section>
+
+        <!-- AGENDA SEMANAL -->
+        <section id="agenda" class="horarios">
+
+            <h2>Mi agenda semanal</h2>
+
+            <p class="instruccion">
+                Aquí puedes consultar los horarios asignados por Secretaría,
+                organizados por día, grado, curso y materia.
+            </p>
+
+            <div class="tabla-contenedor">
+
+                <table class="tabla-horarios">
+
+                    <thead>
+                        <tr>
+                            <th>Día</th>
+                            <th>Grado</th>
+                            <th>Curso</th>
+                            <th>Horario</th>
+                            <th>Materia</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaAgendaSemanal">
+                        <tr>
+                            <td colspan="5">
+                                Cargando agenda semanal...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        
+<!-- REGISTRO DE ASISTENCIA -->
+<section id="registro" class="registro">
+
+    <h2>Registro de asistencia</h2>
+
+    <div class="formulario">
+
+        <div class="campo">
+            <label for="fechaAsistencia">Fecha</label>
+            <input type="date" id="fechaAsistencia">
+        </div>
+
+        <div class="campo">
+            <label for="horarioSeleccionado">Mi horario</label>
+            <select id="horarioSeleccionado">
+                <option value="">Selecciona un horario</option>
+            </select>
+        </div>
+
+        <button id="btnConsultar" class="btn-consultar">
+            Consultar estudiantes
+        </button>
+
+    </div>
+
+    <p id="mensajeRegistro" class="mensaje"></p>
+
+    <!-- RESUMEN DE ASISTENCIA -->
+    <div id="resumenAsistencia" class="resumen-asistencia">
+
+        <h3>Resumen de asistencia</h3>
+        <p id="fechaActividad" class="instruccion">
+            Consulta una asistencia para ver el resumen.
+        </p>
+
+        <div class="tarjetas">
+
+            <article class="tarjeta">
+                <p>Presentes</p>
+                <h2 id="contadorPresentes">0</h2>
+            </article>
+
+            <article class="tarjeta">
+                <p>Ausentes</p>
+                <h2 id="contadorAusentes">0</h2>
+            </article>
+
+            <article class="tarjeta">
+                <p>Licencias</p>
+                <h2 id="contadorLicencias">0</h2>
+            </article>
+
+        </div>
+
+    </div>
+
+    <!-- BUSCADOR Y FILTROS -->
+    <div class="filtros-asistencia">
+
+        <div class="campo">
+            <label for="buscarEstudiante">Buscar estudiante</label>
+            <input
+                type="search"
+                id="buscarEstudiante"
+                placeholder="Nombre o apellido..."
+            >
+        </div>
+
+        <div class="campo">
+            <label for="filtrarEstado">Filtrar asistencia</label>
+            <select id="filtrarEstado">
+                <option value="Todos">Todos los estudiantes</option>
+                <option value="Licencia">L - Licencia</option>
+                <option value="Ausente">A - Ausente</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div id="contenedorEstudiantes" class="tabla-contenedor">
+
+        <p class="instruccion">
+            Selecciona una fecha y un horario para consultar
+            a tus estudiantes.
+        </p>
+
+    </div>
+
+    <button id="btnGuardar" class="btn-guardar" hidden>
+        Guardar asistencia
+    </button>
+
+</section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/Cuerpo.js"></script>
+<script src="js/docente.js"></script>
+
+</body>
+</html>

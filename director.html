@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del Director | Colegio Boliviano del Sur</title>
+    <link rel="stylesheet" href="css/director.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>COLEGIO</h2>
+                <span>BOLIVIANO DEL SUR</span>
+            </div>
+
+            <div class="perfil">
+                <div class="avatar">D</div>
+                <h3 id="nombreDirector">Director</h3>
+                <p>Administrador institucional</p>
+            </div>
+
+            <nav>
+                <a href="#inicio" class="activo">Inicio</a>
+                <a href="#estadisticas">Estadísticas</a>
+            </nav>
+
+            <button id="cerrarSesion" class="btn-salir">
+                Cerrar sesión
+            </button>
+        </aside>
+
+        <main class="contenido">
+            <header class="encabezado" id="inicio">
+                <div>
+                    <p class="subtitulo">PANEL DE CONTROL</p>
+                    <h1>Bienvenido, <span id="bienvenidaDirector">Director</span></h1>
+                    <p id="fechaActual"></p>
+                </div>
+                <div class="etiqueta">DIRECTOR</div>
+            </header>
+
+            <section id="agendaInicio" class="vista-oculta">
+                <h2>Agenda institucional</h2>
+                <p class="descripcion-agenda"> Fechas cívicas y actividades del Colegio Boliviano del Sur. </p>
+
+                <div class="panel-agenda">
+                    <div class="encabezado-agenda">
+                        <div>
+                            <h3>Calendario escolar</h3>
+                            <p>Actividades y conmemoraciones</p>
+                        </div>
+
+                        <button id="btnNuevaActividad" type="button"> + Nueva actividad </button>
+                    </div>
+
+                    <div id="formularioActividad" class="formulario-agenda vista-oculta">
+                        <h3 id="tituloFormularioActividad">Registrar actividad</h3>
+
+                        <form id="formActividad">
+                            <input type="hidden" id="idActividad">
+
+                            <label for="tituloActividad">Nombre de la actividad</label>
+                            <input type="text" id="tituloActividad" maxlength="150" required>
+
+                            <label for="descripcionActividad">Descripción</label>
+                            <textarea id="descripcionActividad" rows="3"></textarea>
+
+                            <label for="fechaActividad">Fecha</label>
+                            <input type="date" id="fechaActividad" required>
+
+                            <label for="categoriaActividad">Categoría</label>
+                            <select id="categoriaActividad" required>
+                                <option value="">Seleccionar categoría</option>
+                                <option value="Civica">Cívica</option>
+                                <option value="Institucional">Institucional</option>
+                                <option value="Academica">Académica</option>
+                                <option value="Cultural">Cultural</option>
+                            </select>
+
+                            <div class="acciones-formulario">
+                                <button type="submit" id="btnGuardarActividad"> Guardar actividad </button>
+                                <button type="button" id="btnCancelarActividad"> Cancelar </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="listaActividades">
+                        <p>Cargando actividades...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="estadisticas" class="vista-oculta">
+                <h2>Resumen de asistencia</h2>
+
+                <div class="tarjetas">
+                    <article class="tarjeta">
+                        <p>Total de estudiantes</p>
+                        <h2 id="totalEstudiantes">--</h2>
+                    </article>
+
+                    <article class="tarjeta presente">
+                        <p>Presentes hoy</p>
+                        <h2 id="totalPresentes">--</h2>
+                    </article>
+
+                    <article class="tarjeta ausente">
+                        <p>Ausentes hoy</p>
+                        <h2 id="totalAusentes">--</h2>
+                    </article>
+
+                    <article class="tarjeta tardanza">
+                        <p>Tardanzas hoy</p>
+                        <h2 id="totalTardanzas">--</h2>
+                    </article>
+                </div>
+            </section>
+
+            <section id="estadisticasDocentes">
+                <h2>Resumen de docentes</h2>
+
+                <div class="tarjetas">
+                    <article class="tarjeta">
+                        <p>Total de docentes</p>
+                        <h2 id="totalDocentes">--</h2>
+                    </article>
+
+                    <article class="tarjeta presente">
+                        <p>Docentes activos</p>
+                        <h2 id="docentesActivos">--</h2>
+                    </article>
+
+                    <article class="tarjeta ausente">
+                        <p>Docentes inactivos</p>
+                        <h2 id="docentesInactivos">--</h2>
+                    </article>
+
+                    <article class="tarjeta presente">
+                        <p>Asistencias de hoy</p>
+                        <h2 id="asistenciasDocentes">--</h2>
+                    </article>
+
+                    <article class="tarjeta ausente">
+                        <p>Faltas de hoy</p>
+                        <h2 id="faltasDocentes">--</h2>
+                    </article>
+
+                    <article class="tarjeta tardanza">
+                        <p>Licencias de hoy</p>
+                        <h2 id="licenciasDocentes">--</h2>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/Cuerpo.js"></script>
+    <script src="js/director.js"></script>
+
+</body>
+</html>
